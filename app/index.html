@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDRX Payout Agent — pay Indonesian freelancers in IDRX (Celo)</title>
+<meta name="description" content="An agent that receives USDt on Celo, converts it to IDRX on Textile FX, and pays Indonesian freelancers in IDRX. Agents Open for Business, Track 1: Stablecoin Corridors.">
+<link rel="icon" href="idrx-logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="idrx-logo.png" alt="IDRX Payout Agent logo">
+  <div>
+    <h1>IDRX Payout Agent</h1>
+    <p class="tagline">Client pays USDt &rarr; agent converts on Textile FX &rarr; freelancer gets paid in IDRX.</p>
+    <p class="badges">
+      <span class="badge">Agents Open for Business</span>
+      <span class="badge">Track 1 &middot; Stablecoin Corridors</span>
+      <span class="badge">Celo mainnet</span>
+      <span class="badge" id="erc-badge">ERC-8004: registration pending</span>
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Client pays USDt</strong> to the agent wallet on Celo mainnet.</li>
+      <li><strong>Agent quotes Textile FX</strong> for USDt &rarr; IDRX (firm RFQ, bound to the agent wallet).</li>
+      <li><strong>Agent swaps</strong> via the Textile LimitOrderReactor — every transaction carries the attribution tag <code>celo_c3ece60ffbbf</code>.</li>
+      <li><strong>Agent pays the freelancer in IDRX</strong> — a real payout to a wallet outside the team.</li>
+    </ol>
+    <p class="note">Live quote below comes straight from the Textile FX API. On-chain steps show their real transaction hashes once executed; until then they are honestly marked pending.</p>
+  </section>
+
+  <section class="card" id="quote-card">
+    <h2>Get a live quote</h2>
+    <label for="amount">Amount (USDt)</label>
+    <div class="row">
+      <input id="amount" type="number" min="1" max="100" step="1" value="10">
+      <button id="quote-btn">Get live quote</button>
+    </div>
+    <div id="quote-out" class="quote-out" aria-live="polite">
+      <p class="muted">Enter an amount and press “Get live quote”. 1–100 USDt per payout (agent cap).</p>
+    </div>
+    <div id="flow" class="flow" hidden>
+      <h3>Payout flow</h3>
+      <ol id="flow-steps" class="flow-steps"></ol>
+    </div>
+  </section>
+
+  <section class="card" id="status-card">
+    <h2>Agent status</h2>
+    <dl class="status">
+      <div><dt>Agent wallet</dt><dd><a id="wallet-link" href="https://celoscan.io/address/0xbd6dFc70f7A7093859f54A0479a333aCe1de31cC" target="_blank" rel="noopener">0xbd6d…31cC</a></dd></div>
+      <div><dt>CELO balance</dt><dd id="bal-celo">—</dd></div>
+      <div><dt>USDt balance</dt><dd id="bal-usdt">—</dd></div>
+      <div><dt>IDRX balance</dt><dd id="bal-idrx">—</dd></div>
+      <div><dt>ERC-8004 agent ID</dt><dd id="erc-id">not registered yet</dd></div>
+      <div><dt>Attribution tag</dt><dd><code>celo_c3ece60ffbbf</code></dd></div>
+      <div><dt>Last payout</dt><dd id="last-payout">none yet</dd></div>
+    </dl>
+    <p class="muted small" id="status-updated"></p>
+  </section>
+
+  <section class="card" id="links">
+    <h2>Links</h2>
+    <ul>
+      <li><a href="https://github.com/Gemmahadi/idrx-payout-agent" target="_blank" rel="noopener">Source code (GitHub)</a></li>
+      <li><a href="agent.json" target="_blank" rel="noopener">ERC-8004 registration file (agent.json)</a></li>
+      <li><a href="https://www.loops.house/agents-open-for-business" target="_blank" rel="noopener">Agents Open for Business hackathon</a></li>
+      <li><a href="https://docs.textilecredit.com/api/v2" target="_blank" rel="noopener">Textile FX v2 RFQ API</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>IDRX Payout Agent &middot; GEMMA WORKS &middot; Built during the hackathon (from 20 Nov 2026) &middot; Apache-2.0</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

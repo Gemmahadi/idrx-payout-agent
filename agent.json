@@ -1,0 +1,24 @@
+{
+  "name": "IDRX Payout Agent",
+  "description": "IDRX Payout Agent \u2014 pays Indonesian freelancers in IDRX (Indonesian rupiah stablecoin on Celo). A client pays the agent in USDt; the agent converts USDt to IDRX on Textile FX and pays the freelancer in IDRX. Built for the Agents Open for Business hackathon, Track 1: Stablecoin Corridors.",
+  "image": "https://gemmaworks.web.id/idrx-payout-agent/idrx-logo.png",
+  "services": [
+    {
+      "name": "IDRX Payout Agent (web app)",
+      "type": "web",
+      "endpoint": "https://gemmaworks.web.id/idrx-payout-agent/"
+    },
+    {
+      "name": "Agent wallet",
+      "type": "wallet",
+      "endpoint": "eip155:42220:0xbd6dFc70f7A7093859f54A0479a333aCe1de31cC"
+    },
+    {
+      "name": "Source code",
+      "type": "web",
+      "endpoint": "https://github.com/Gemmahadi/idrx-payout-agent"
+    }
+  ],
+  "registrations": [],
+  "x402Support": false
+}

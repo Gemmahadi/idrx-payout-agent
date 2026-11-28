@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+out/
+tools/
+wallet-key.txt
+wallet-address.txt
+node_modules/
+.DS_Store
+repo-create.json
+seed-body.json
+demo/work/video/
+demo/work/*.log
+demo/work/frame-*.png
+demo/work/fwdproxy.py
